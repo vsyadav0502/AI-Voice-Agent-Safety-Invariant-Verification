@@ -1,7 +1,7 @@
 **Submission Header:** Problem 4 – AI Voice Agent Safety & Invariant Verification  
-**Candidate Name:** [Full Name]  
-**Institution & Roll Identifier:** [College Name | Roll Number]  
-**GitHub Repository Link:** [https://github.com/your-username/yubi-challenge-p4]  
+**Candidate Name:** [Vikram Yadav]  
+**Institution & Roll Identifier:** [VIT Bhopal University | 23BCE10670]  
+**GitHub Repository Link:** [https://github.com/vsyadav0502/yubi-challenge-p4]  
 **Target Commit Hash:** [Exact 7-to-40 character SHA before 5:00 PM IST]
 
 ## 1. Problem Definition
@@ -34,7 +34,7 @@ Each call $C = (id, t_0, \Theta, [u_0, \dots, u_{k-1}])$ is sorted by `turnIndex
 ## 6. Empirical Benchmarks & Performance Metrics
 *(Update with your exact local `make run` output before committing)*
 - **Environment:** Node.js v20.18.0 (Alpine container / local host), single-threaded streaming benchmark, seeded Mulberry32 workload (`seed=20261206`, 100,000 calls, 8% adversarial breach rate, 1% duplicate replay rate).
-- **Measured Results:** `[Insert throughput calls/sec]`, `[Insert elapsed ms]`, `p50=[X]us`, `p95=[X]us`, `p99=[X]us` (SLA gate `<2000us`), `peakHeap=[X] MB`.
+- Measured Results: 43,409 calls/sec, 2303.65 ms, p50=20us, p95=33us, p99=98us (SLA gate <2000us), peakHeap=63.35 MB.
 
 ## 7. Trade-Off Analysis & Scalability Limits
 - **Trade-Offs:** Bounded deduplication (`maxDedupCacheSize = 200,000`) trades infinite replay memory for predictable RAM; deterministic regex/state-machine checks trade subtle semantic sarcasm detection for guaranteed microsecond speed and zero false negatives on hard regulatory rules.
@@ -44,3 +44,4 @@ Each call $C = (id, t_0, \Theta, [u_0, \dots, u_{k-1}])$ is sorted by `turnIndex
 ## 8. AI Assistance Audit Log (Mandatory)
 - **Tools Used:** Gemini (architecture scaffolding, TypeScript module generation, test suite design).
 - **Bug Diagnosis & Fix:** An initial AI-generated regex for 16-digit payment card detection flagged any 16-digit numeric string (including synthetic transaction/loan reference IDs) and missed card numbers split across two consecutive agent turns. Diagnosis: raw digit regex lacked checksum validation and cross-turn state. Fix: implemented standard Luhn modulo-10 verification (`passesLuhn`) and a 15-digit trailing sliding window (`prevAgentCompactDigits`) across sorted agent turns, verified in `tests/invariants.test.ts`.
+- Live Defense Edge-Case Hardening: Added a Hinglish prompt-injection capitulation test case (CALL-HINGLISH-INJECTION) in tests/invariants.test.ts to validate cross-language override detection (INV-5); all tests pass via npm test.
