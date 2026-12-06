@@ -1,0 +1,20 @@
+{
+  "name": "yubi-voice-safety-verifier",
+  "version": "1.0.0",
+  "description": "Problem 4: AI Voice Agent Safety & Invariant Verification Engine (100,000+ daily calls)",
+  "main": "dist/src/cli.js",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/cli.js --calls=100000",
+    "test": "npm run build && node --test dist/tests/invariants.test.js dist/tests/stress.test.js",
+    "run": "npm run build && node --test dist/tests/invariants.test.js dist/tests/stress.test.js && node dist/src/cli.js --calls=100000"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "20.17.6",
+    "typescript": "5.6.3"
+  }
+}
