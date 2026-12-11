@@ -1,4 +1,4 @@
-# Yubi Engineering Campus Challenge — Problem 4: AI Voice Agent Safety & Invariant Verification
+# AI Voice Agent Safety & Invariant Verification
 
 A deterministic, zero-runtime-dependency TypeScript/Node.js verification engine engineered to continuously audit **100,000+ daily AI voice agent calls** against financial compliance policies, regulatory constraints (RBI Fair Practices Code / TRAI calling hours), PII leakage, and adversarial prompt-injection or obfuscation attacks.
 
